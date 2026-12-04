@@ -1,0 +1,6 @@
+{
+  "name": "Koma — HStorage 連携フォトSNS",
+  "description": "写真とフィルムの世界観を共有し、HStorage クラウドストレージと直リンク連携できるビジュアルSNSアプリ。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
