@@ -74,22 +74,22 @@ export function PostCard({
   };
 
   return (
-    <article className="bg-white dark:bg-[#111111] border border-[#E5E5E3] dark:border-[#242426] rounded-2xl overflow-hidden transition-colors">
+    <article className="bg-white dark:bg-[#111111] border border-[#E5E5E3] dark:border-[#242426] rounded-2xl overflow-hidden shadow-sm transition-colors">
       {/* Author Header */}
       <div className="flex items-center justify-between px-4 py-3.5">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="relative w-9 h-9 rounded-full overflow-hidden border border-black/10 dark:border-white/10 shrink-0">
+          <div className="relative w-10 h-10 rounded-full overflow-hidden border border-black/10 dark:border-white/10 shrink-0">
             <SmartImage
               src={post.authorAvatarUrl}
               alt={post.authorName}
-              sizes="36px"
+              sizes="40px"
               className="object-cover"
             />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold tracking-tight text-[#141413] dark:text-[#F4F4F2] truncate">
-                {post.authorHandle}
+                {post.authorName || post.authorHandle}
               </span>
             </div>
             <div className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400 truncate">
@@ -110,6 +110,10 @@ export function PostCard({
           <Maximize2 className="w-4 h-4" strokeWidth={1.75} />
         </button>
       </div>
+
+      {post.caption && (
+        <p className="whitespace-pre-wrap break-words px-4 pb-3 text-sm leading-relaxed">{post.caption}</p>
+      )}
 
       {/* Media Frame */}
       <div
@@ -135,7 +139,7 @@ export function PostCard({
               className="absolute inset-0 flex items-center justify-center pointer-events-none"
             >
               <Heart
-                className="w-20 h-20 text-[#E11D48] fill-[#E11D48] drop-shadow-lg"
+                className="w-20 h-20 text-[#1D4ED8] fill-[#1D4ED8] drop-shadow-lg"
                 strokeWidth={1.5}
               />
             </motion.div>
@@ -145,26 +149,27 @@ export function PostCard({
 
       {/* Action Bar */}
       <div className="px-4 pt-3 pb-4 space-y-2.5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-neutral-800">
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => onToggleLike(post.id)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-2 -ml-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] ${
+              className={`inline-flex items-center gap-1.5 px-2 py-2 -ml-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                 post.isLiked
-                  ? 'text-[#E11D48]'
+                  ? 'text-blue-700 dark:text-blue-300'
                   : 'text-[#141413] dark:text-[#F4F4F2] hover:bg-neutral-100 dark:hover:bg-neutral-800'
               }`}
+              aria-pressed={post.isLiked}
               aria-label={post.isLiked ? 'いいねを取り消す' : 'いいね'}
             >
               <Heart
                 className={`w-5 h-5 transition-transform duration-150 ${
-                  post.isLiked ? 'fill-[#E11D48] scale-110' : ''
+                  post.isLiked ? 'fill-current scale-110' : ''
                 }`}
                 strokeWidth={1.8}
               />
               <span className="font-mono-tech text-xs tabular-nums">
-                {post.likesCount.toLocaleString('ja-JP')}
+                <span className="hidden sm:inline">いいね · </span>{post.likesCount.toLocaleString('ja-JP')}
               </span>
             </button>
 
@@ -176,7 +181,7 @@ export function PostCard({
             >
               <MessageCircle className="w-5 h-5" strokeWidth={1.8} />
               <span className="font-mono-tech text-xs tabular-nums">
-                {post.comments.length}
+                <span className="hidden sm:inline">コメント · </span>{post.comments.length}
               </span>
             </button>
 
@@ -186,6 +191,7 @@ export function PostCard({
                 onClick={handleCopy}
                 className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#2563EB] dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                 title="HStorage 直リンクをコピー"
+                aria-label="HStorage 直リンクをコピー"
               >
                 {copiedJustNow ? (
                   <>
@@ -195,7 +201,7 @@ export function PostCard({
                 ) : (
                   <>
                     <Link2 className="w-4 h-4" strokeWidth={1.8} />
-                    <span>HStorage 直リンク</span>
+                    <span className="hidden sm:inline">直リンク</span>
                   </>
                 )}
               </button>
@@ -210,6 +216,7 @@ export function PostCard({
                 ? 'text-[#141413] dark:text-white'
                 : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800'
             }`}
+            aria-pressed={post.isBookmarked}
             aria-label={post.isBookmarked ? '保存を解除' : '投稿を保存'}
           >
             <Bookmark
@@ -218,12 +225,6 @@ export function PostCard({
             />
           </button>
         </div>
-
-        {/* Caption */}
-        <p className="text-[14px] leading-relaxed text-[#141413] dark:text-[#E5E5E3]">
-          <span className="font-semibold mr-2">{post.authorHandle}</span>
-          {post.caption}
-        </p>
 
         {/* Unboxed EXIF & HStorage Metadata Line (Zero-Pill Discipline) */}
         {(post.cameraExif || post.hstorage) && (
@@ -291,13 +292,14 @@ export function PostCard({
             type="text"
             value={commentText}
             onChange={(e) => setCommentText(e.target.value)}
-            placeholder="コメントを追加..."
-            className="flex-1 bg-transparent text-sm text-[#141413] dark:text-[#F4F4F2] placeholder:text-neutral-400 focus:outline-none py-1"
+            placeholder="コメントを追加…"
+            aria-label="コメント"
+            className="min-w-0 flex-1 rounded-full bg-slate-100 px-3 dark:bg-neutral-800 text-sm text-[#141413] dark:text-[#F4F4F2] placeholder:text-neutral-400 focus:outline-none py-1"
           />
           <button
             type="submit"
             disabled={!commentText.trim()}
-            className="text-xs font-semibold text-[#E11D48] disabled:text-neutral-300 dark:disabled:text-neutral-700 transition-colors px-2 py-1 whitespace-nowrap shrink-0"
+            className="text-xs font-semibold text-[#1D4ED8] disabled:text-neutral-300 dark:disabled:text-neutral-700 transition-colors px-2 py-1 whitespace-nowrap shrink-0"
           >
             送信
           </button>

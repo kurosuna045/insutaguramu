@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   Home,
   Compass,
-  PlusSquare,
+  ImagePlus,
   HardDrive,
   User,
   Sun,
@@ -315,169 +315,87 @@ export function KomaApp() {
     { id: 'profile', label: 'プロフィール', icon: User },
   ];
 
+  const openComposer = () => {
+    setPreselectedAsset(null);
+    setIsCreateOpen(true);
+  };
+
   return (
-    <div className="min-h-screen flex flex-col md:flex-row max-w-[1440px] mx-auto">
-      {/* Desktop / Tablet Left Navigation Rail */}
-      <aside className="hidden md:flex flex-col justify-between w-20 lg:w-64 shrink-0 sticky top-0 h-screen px-3 lg:px-6 py-7 border-r border-[#E5E5E3] dark:border-[#242426] bg-white dark:bg-[#0B0B0C]">
-        <div className="space-y-8">
-          {/* Single-element Wordmark */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('feed')}
-            className="px-3 text-left block whitespace-nowrap shrink-0 focus-visible:outline-none"
-          >
-            <span className="font-editorial text-2xl lg:text-3xl font-bold tracking-tight text-[#141413] dark:text-white">
-              <span className="hidden lg:inline">Koma</span>
-              <span className="lg:hidden">K</span>
-            </span>
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#17191e]">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-4 px-4 sm:px-7">
+          <button type="button" onClick={() => setActiveTab('feed')} className="flex h-16 items-center gap-2.5 text-2xl font-extrabold tracking-tight text-blue-700 dark:text-blue-300">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-700 text-lg text-white" aria-hidden="true">O</span>
+            Our Photo
           </button>
 
-          {/* Primary Nav */}
-          <nav className="space-y-1.5" aria-label="メインナビゲーション">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-center lg:justify-start gap-3.5 px-3 py-3 rounded-xl text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
-                    isActive
-                      ? 'bg-[#F8F8F7] dark:bg-[#19191B] text-[#141413] dark:text-white font-semibold'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100/70 dark:hover:bg-neutral-900 hover:text-[#141413] dark:hover:text-white font-medium'
-                  }`}
-                >
-                  <Icon
-                    className={`w-5 h-5 shrink-0 ${
-                      isActive && item.id === 'hstorage' ? 'text-[#2563EB] dark:text-blue-400' : ''
-                    }`}
-                    strokeWidth={isActive ? 2.2 : 1.75}
-                  />
-                  <span className="hidden lg:inline">{item.label}</span>
-                </button>
-              );
-            })}
-
-            <div className="pt-3">
+          <nav className="order-last flex w-full items-stretch gap-1 sm:order-none sm:h-16 sm:w-auto sm:gap-3" aria-label="メインナビゲーション">
+            {navItems.map(({ id, label, icon: Icon }) => (
               <button
+                key={id}
                 type="button"
-                onClick={() => {
-                  setPreselectedAsset(null);
-                  setIsCreateOpen(true);
-                }}
-                className="w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-3 rounded-xl bg-[#E11D48] hover:bg-rose-700 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                onClick={() => setActiveTab(id)}
+                aria-current={activeTab === id ? 'page' : undefined}
+                className={`flex flex-1 flex-col items-center justify-center gap-1 border-b-2 px-1 py-2 text-[10px] font-semibold whitespace-nowrap transition-colors sm:min-w-[72px] sm:px-3 sm:text-xs ${
+                  activeTab === id
+                    ? 'border-blue-600 text-blue-700 dark:border-blue-400 dark:text-blue-300'
+                    : 'border-transparent text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-neutral-800'
+                }`}
               >
-                <PlusSquare className="w-5 h-5 shrink-0" strokeWidth={2} />
-                <span className="hidden lg:inline">新規投稿</span>
+                <Icon className="h-5 w-5" aria-hidden="true" />
+                {label}
               </button>
-            </div>
+            ))}
           </nav>
+
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={toggleTheme} aria-label="テーマ切り替え" className="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-neutral-800 dark:text-slate-200">
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button type="button" onClick={openComposer} className="rounded-lg bg-blue-700 px-3 py-2 text-xs font-bold text-white hover:bg-blue-800 sm:px-4 sm:text-sm">
+              新規投稿
+            </button>
+          </div>
         </div>
-
-        {/* Bottom Theme Toggle & Account Snippet */}
-        <div className="space-y-2 pt-4 border-t border-neutral-100 dark:border-neutral-800/80">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-[#141413] dark:hover:text-white transition-colors whitespace-nowrap"
-          >
-            {isDark ? (
-              <>
-                <Sun className="w-4 h-4 shrink-0" />
-                <span className="hidden lg:inline">ライトモード</span>
-              </>
-            ) : (
-              <>
-                <Moon className="w-4 h-4 shrink-0" />
-                <span className="hidden lg:inline">ダークモード</span>
-              </>
-            )}
-          </button>
-        </div>
-      </aside>
-
-      {/* Mobile Top Bar (3-Zone Contract) */}
-      <header className="md:hidden sticky top-0 z-30 flex items-center justify-between gap-4 px-4 h-14 bg-white/95 dark:bg-[#0B0B0C]/95 backdrop-blur-md border-b border-[#E5E5E3] dark:border-[#242426]">
-        <button
-          type="button"
-          onClick={() => setActiveTab('feed')}
-          className="font-editorial text-2xl font-bold tracking-tight text-[#141413] dark:text-white whitespace-nowrap shrink-0"
-        >
-          Koma
-        </button>
-
-        <nav className="flex items-center gap-4 text-xs font-medium text-neutral-600 dark:text-neutral-300">
-          <button
-            type="button"
-            onClick={() => setActiveTab('hstorage')}
-            className="hover:text-[#2563EB] transition-colors whitespace-nowrap shrink-0"
-          >
-            HStorage
-          </button>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800"
-            aria-label="テーマ切り替え"
-          >
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-        </nav>
-
-        <button
-          type="button"
-          onClick={() => {
-            setPreselectedAsset(null);
-            setIsCreateOpen(true);
-          }}
-          className="px-3 py-1.5 rounded-lg bg-[#E11D48] text-white text-xs font-semibold whitespace-nowrap shrink-0"
-        >
-          投稿する
-        </button>
       </header>
 
-      {/* Main Content Canvas */}
-      <main className="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-6 sm:py-8 pb-24 md:pb-12">
+      <main className="min-w-0 px-3 py-5 sm:px-7 sm:py-8">
         {activeTab === 'feed' && (
-          <div className="max-w-[1000px] mx-auto grid grid-cols-1 xl:grid-cols-[minmax(0,620px)_320px] gap-8 items-start justify-center">
+          <div className="mx-auto grid max-w-[660px] grid-cols-1 items-start gap-6 lg:max-w-[1000px] lg:grid-cols-[minmax(0,660px)_minmax(240px,300px)]">
             {/* Center Feed Column */}
             <div className="space-y-6">
-              {/* Stories Strip */}
-              <div className="bg-white dark:bg-[#111111] border border-[#E5E5E3] dark:border-[#242426] rounded-2xl px-4 py-4">
-                <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
+              <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-neutral-800 dark:bg-[#17191e]" aria-label="投稿を作成">
+                <div className="flex items-center gap-3">
+                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
+                    <SmartImage src={currentUser.avatarUrl} alt="" sizes="40px" className="object-cover" />
+                  </div>
+                  <button type="button" onClick={openComposer} className="flex flex-1 items-center gap-3 rounded-full bg-slate-100 px-4 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-200 dark:bg-neutral-800 dark:text-slate-200">
+                    <ImagePlus className="h-5 w-5 shrink-0 text-blue-700 dark:text-blue-300" aria-hidden="true" />
+                    写真を投稿しよう
+                  </button>
+                </div>
+              </section>
+
+              <section aria-labelledby="stories-title">
+                <h2 id="stories-title" className="mb-2 text-sm font-bold">ストーリーズ</h2>
+                <div className="flex snap-x gap-2 overflow-x-auto px-0.5 py-1 no-scrollbar sm:gap-3">
                   {stories.map((story, idx) => (
                     <button
                       key={story.id}
                       type="button"
                       onClick={() => setStoryViewerIndex(idx)}
-                      className="flex flex-col items-center gap-1.5 shrink-0 group focus-visible:outline-none"
+                      className="group relative isolate h-32 w-[92px] shrink-0 snap-start overflow-hidden rounded-xl bg-slate-800 text-left text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:h-40 sm:w-[108px]"
                     >
-                      <div
-                        className={`p-[2.5px] rounded-full transition-transform duration-150 group-hover:scale-105 ${
-                          story.viewed
-                            ? 'bg-neutral-200 dark:bg-neutral-700'
-                            : 'bg-gradient-to-tr from-[#E11D48] via-rose-500 to-[#2563EB]'
-                        }`}
-                      >
-                        <div className="p-[2px] rounded-full bg-white dark:bg-[#111111]">
-                          <div className="relative w-14 h-14 rounded-full overflow-hidden">
-                            <SmartImage
-                              src={story.authorAvatarUrl}
-                              alt={story.authorName}
-                              sizes="56px"
-                              className="object-cover"
-                            />
-                          </div>
-                        </div>
-                      </div>
-                      <span className="text-[11px] font-medium text-neutral-700 dark:text-neutral-300 max-w-[64px] truncate">
-                        {story.authorName}
+                      <SmartImage src={story.imageUrl} alt="" sizes="108px" className="object-cover transition-transform group-hover:scale-105" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25" />
+                      <span className={`absolute left-2 top-2 h-8 w-8 overflow-hidden rounded-full border-2 ${story.viewed ? 'border-white/65' : 'border-blue-400'}`}>
+                        <SmartImage src={story.authorAvatarUrl} alt="" sizes="32px" className="object-cover" />
                       </span>
+                      <span className="absolute inset-x-2 bottom-2 truncate text-xs font-bold">{story.authorName}</span>
                     </button>
                   ))}
                 </div>
-              </div>
+              </section>
 
               {/* Photo Feed Posts */}
               <div className="space-y-6">
@@ -503,7 +421,7 @@ export function KomaApp() {
             </div>
 
             {/* Right Sidebar (Desktop XL) */}
-            <aside className="hidden xl:block sticky top-8 space-y-6">
+            <aside className="hidden lg:block sticky top-24 space-y-6">
               {/* Current User Switch / Profile Summary */}
               <div className="flex items-center justify-between gap-3">
                 <button
@@ -703,33 +621,6 @@ export function KomaApp() {
           </div>
         )}
       </main>
-
-      {/* Mobile Bottom Tab Bar (<= 15% Viewport Height) */}
-      <nav
-        className="md:hidden fixed inset-x-0 bottom-0 z-30 h-14 bg-white/95 dark:bg-[#0B0B0C]/95 backdrop-blur-md border-t border-[#E5E5E3] dark:border-[#242426] flex items-center justify-around px-2"
-        aria-label="モバイルナビゲーション"
-      >
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-lg transition-colors ${
-                isActive
-                  ? 'text-[#141413] dark:text-white font-semibold'
-                  : 'text-neutral-500 dark:text-neutral-400'
-              }`}
-              aria-label={item.label}
-            >
-              <Icon className="w-5 h-5" strokeWidth={isActive ? 2.2 : 1.75} />
-              <span className="text-[10px] whitespace-nowrap">{item.label}</span>
-            </button>
-          );
-        })}
-      </nav>
 
       {/* Modals */}
       <AnimatePresence>

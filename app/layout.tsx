@@ -24,18 +24,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Koma — HStorage 連携フォトSNS',
+  title: 'Our Photo — HStorage 連携フォトSNS',
   description:
     '写真とフィルムの世界観を共有し、HStorage クラウドストレージと直リンク連携できるビジュアルSNSアプリ。',
   openGraph: {
-    title: 'Koma — HStorage 連携フォトSNS',
+    title: 'Our Photo — HStorage 連携フォトSNS',
     description:
       '写真とフィルムの世界観を共有し、HStorage クラウドストレージと直リンク連携できるビジュアルSNSアプリ。',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Koma — HStorage 連携フォトSNS',
+    title: 'Our Photo — HStorage 連携フォトSNS',
     description:
       '写真とフィルムの世界観を共有し、HStorage クラウドストレージと直リンク連携できるビジュアルSNSアプリ。',
   },
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body
-        className="bg-[#F8F8F7] text-[#141413] dark:bg-[#050505] dark:text-[#F4F4F2] selection:bg-[#E11D48]/15 selection:text-[#E11D48] transition-colors duration-200"
+        className="bg-[#eef2f7] text-[#141413] dark:bg-[#101216] dark:text-[#F4F4F2] selection:bg-blue-200 selection:text-blue-950 transition-colors duration-200"
         suppressHydrationWarning
       >
         {children}
